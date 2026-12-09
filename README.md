@@ -1,6 +1,6 @@
 # FabrIQ — análise preditiva de falhas industriais
 
-Pipeline de ciência de dados para identificar falhas mecânicas em equipamentos a partir de variáveis de sensores. O projeto atende às sete fases do enunciado: EDA, preparação dos dados, engenharia de atributos, divisão e balanceamento, escalonamento, comparação de hiperparâmetros e avaliação final.
+Desenvolvi este pipeline de ciência de dados para identificar falhas mecânicas em equipamentos a partir de variáveis de sensores. Organizei o projeto nas sete fases do enunciado: EDA, preparação dos dados, engenharia de atributos, divisão e balanceamento, escalonamento, comparação de hiperparâmetros e avaliação final.
 
 ## Conteúdo
 
@@ -10,7 +10,7 @@ Pipeline de ciência de dados para identificar falhas mecânicas em equipamentos
 
 ## Base de dados
 
-A base utilizada é o arquivo `data/manutencao_preditiva.csv` fornecido para a atividade.
+Usei o arquivo `data/manutencao_preditiva.csv` fornecido para a atividade como base de dados.
 
 ## Como executar
 
@@ -24,21 +24,21 @@ pip install -r requirements.txt
 jupyter notebook analise_preditiva_falhas_industriais.ipynb
 ```
 
-Execute as células de cima para baixo, mantendo `data/manutencao_preditiva.csv` no local indicado. O notebook usa somente caminhos relativos e fixa `random_state=42` para reprodutibilidade.
+Execute as células de cima para baixo, mantendo `data/manutencao_preditiva.csv` no local indicado. Configurei o notebook para usar somente caminhos relativos e fixei `random_state=42` para tornar os resultados reprodutíveis.
 
 ## Método
 
-1. Examina dimensão, tipos, estatísticas descritivas, distribuições, desbalanceamento e correlações.
-2. Verifica nulos e duplicatas antes de excluir identificadores; interpreta outliers sem descartá-los automaticamente.
-3. Define `potencia_proporcional = velocidade_rotacao_rpm × torque_nm` e cria o atributo após a imputação.
-4. Codifica `tipo` como ordinal (`L=0`, `M=1`, `H=2`), remove IDs e colunas de causa da falha para evitar data leakage, faz divisão estratificada 80/20, ajusta medianas apenas no treino e aplica Random Under Sampling somente no treino.
-5. Ajusta StandardScaler apenas para atributos contínuos do KNN; deixa os atributos da árvore na escala original.
-6. Compara `K=3, 5, 7` e profundidades `3, 5, None`, registrando acurácias de treino e teste.
-7. Compara o melhor KNN e a melhor árvore com a acurácia da classe majoritária, e apresenta recall da classe de falha e matrizes de confusão.
+1. Examinei a dimensão, os tipos, as estatísticas descritivas, as distribuições, o desbalanceamento e as correlações.
+2. Verifiquei nulos e duplicatas antes de excluir identificadores; analisei os valores extremos sem descartá-los automaticamente.
+3. Defini `potencia_proporcional = velocidade_rotacao_rpm × torque_nm` e criei esse atributo após a imputação.
+4. Codifiquei `tipo` como ordinal (`L=0`, `M=1`, `H=2`), removi IDs e colunas de causa da falha para evitar data leakage, dividi os dados de forma estratificada em 80/20, ajustei as medianas somente no treino e apliquei Random Under Sampling somente no treino.
+5. Ajustei StandardScaler apenas para os atributos contínuos do KNN e mantive os atributos da árvore na escala original.
+6. Comparei `K=3, 5, 7` e profundidades `3, 5, None`, registrando as acurácias de treino e teste.
+7. Comparei o melhor KNN e a melhor árvore com a acurácia da classe majoritária, e apresentei o recall da classe de falha e as matrizes de confusão.
 
 ## Limitações e melhorias
 
-Com a base enviada, a árvore com profundidade 3 obteve 88,85% de acurácia e 77,94% de recall para falhas; o KNN com K=5 obteve 85,20% e 83,82%, respectivamente. No conjunto de teste, a previsão constante de operação normal alcança 96,60% de acurácia; nenhum modelo supera essa referência e não recomendo implantação com os resultados atuais. Uma aplicação industrial deve definir os custos de falso negativo e falso positivo e validar com dados reais. Próximas melhorias incluem validação cruzada estratificada, busca de hiperparâmetros em conjunto de validação, métricas PR-AUC e calibração do limiar de alerta.
+Com a base enviada, obtive 88,85% de acurácia e 77,94% de recall para falhas com a árvore de profundidade 3; com o KNN de `K=5`, obtive 85,20% de acurácia e 83,82% de recall. No conjunto de teste, constatei que a previsão constante de operação normal alcança 96,60% de acurácia. Como nenhum dos modelos supera essa referência, não recomendo implantá-los com os resultados atuais. Para uma aplicação industrial, eu definiria os custos de falsos negativos e falsos positivos e validaria o modelo com dados reais. Como próximos passos, eu incluiria validação cruzada estratificada, busca de hiperparâmetros em conjunto de validação, métricas PR-AUC e calibração do limiar de alerta.
 
 ## Versionamento e publicação
 
