@@ -38,7 +38,7 @@ Execute as células de cima para baixo, mantendo `data/manutencao_preditiva.csv`
 
 ## Limitações e melhorias
 
-Com a base enviada, a árvore com profundidade 3 obteve 88,85% de acurácia e 77,94% de recall para falhas; o KNN com K=5 obteve 85,20% e 83,82%, respectivamente. A previsão constante de operação normal alcança 96,61% de acurácia, então nenhum modelo supera essa referência e não se recomenda implantação com os resultados atuais. Uma aplicação industrial deve definir os custos de falso negativo e falso positivo e validar com dados reais. Próximas melhorias incluem validação cruzada estratificada, busca de hiperparâmetros em conjunto de validação, métricas PR-AUC e calibração do limiar de alerta.
+Com a base enviada, a árvore com profundidade 3 obteve 88,85% de acurácia e 77,94% de recall para falhas; o KNN com K=5 obteve 85,20% e 83,82%, respectivamente. No conjunto de teste, a previsão constante de operação normal alcança 96,60% de acurácia; nenhum modelo supera essa referência e não recomendo implantação com os resultados atuais. Uma aplicação industrial deve definir os custos de falso negativo e falso positivo e validar com dados reais. Próximas melhorias incluem validação cruzada estratificada, busca de hiperparâmetros em conjunto de validação, métricas PR-AUC e calibração do limiar de alerta.
 
 ## Versionamento e publicação
 
