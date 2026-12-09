@@ -42,4 +42,4 @@ Com a base enviada, obtive 88,85% de acurácia e 77,94% de recall para falhas co
 
 ## Versionamento e publicação
 
-Para a entrega da disciplina, publique o conteúdo deste diretório em um repositório GitHub público, mantendo o resultado final em `main` e incluindo a branch `develop` conforme o roteiro do curso. O link do vídeo e o link do repositório precisam ser submetidos no AVA pelo estudante; este projeto local não publica arquivos nem realiza a submissão.
+Para a entrega da disciplina, publique o conteúdo deste diretório em um repositório GitHub público, mantendo o resultado final em `main` e incluindo a branch `develop` conforme o roteiro.
