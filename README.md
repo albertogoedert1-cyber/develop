@@ -8,13 +8,9 @@ Pipeline de ciência de dados para identificar falhas mecânicas em equipamentos
 - `data/manutencao_preditiva.csv` — base fornecida pelo usuário, com caminho relativo.
 - `requirements.txt` — dependências Python com versões fixadas.
 
-## Base de dados e licença
+## Base de dados
 
-O CSV recebido contém 10.000 registros, cabeçalhos em português e indicadores binários de falha. A estrutura e os valores observados correspondem ao **AI4I 2020 Predictive Maintenance Dataset** do [UCI Machine Learning Repository, conjunto 601](https://archive.ics.uci.edu/dataset/601/ai4i), com medições ausentes: 500 linhas têm nulos nas quatro colunas de sensores temperatura do ar, temperatura do processo, velocidade e torque. O arquivo fornecido pelo usuário é mantido tal como recebido. O conjunto original do UCI é distribuído sob licença **CC BY 4.0**.
-
-O link da pasta Google Drive do enunciado não ficou acessível durante a primeira preparação; a base recebida agora substitui a cópia oficial anterior. Se as anotações de Engenharia fornecidas pelo curso contiverem instruções adicionais além das colunas de vazamento descritas no enunciado, confira-as antes da entrega.
-
-**Referência:** Matzka, S. (2020). *AI4I 2020 Predictive Maintenance Dataset*. UCI Machine Learning Repository. https://doi.org/10.24432/C5HS5C.
+A base utilizada é o arquivo `data/manutencao_preditiva.csv` fornecido para a atividade.
 
 ## Como executar
 
